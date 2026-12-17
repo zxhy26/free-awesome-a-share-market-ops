@@ -19,7 +19,7 @@ The stable manifests and release asset names are:
 
 | Edition | Manifest | Release asset |
 | --- | --- | --- |
-| Member | `updates/member.json` | `ZhiXingFuPan-Member-v<version>.exe` |
+| Member | `updates/member.json` | `ZhiXingFuPan-Member-v<version>-Windows.exe`（自动更新）；`ZhiXingFuPan-Member-v<version>-Mac.zip`（Mac版，手动下载） |
 
 > Basic and Custom manifests were removed after those editions were discontinued; only the Member manifest is published now.
 

@@ -77,14 +77,14 @@ try {
       if (($Mode -band 0x49) -eq 0) { throw "$Label 缺少 macOS 可执行权限，模式=0x$($Mode.ToString('X4'))" }
     }
 
-    $WindowsEntry = Entry-BySuffix ("/Windows/" + $Profile.WindowsName)
-    $LauncherEntry = Entry-BySuffix ("/macOS/" + $Profile.DisplayName + ".app/Contents/MacOS/AshareReviewLauncher")
-    $NodeEntry = Entry-BySuffix ("/macOS/" + $Profile.DisplayName + ".app/Contents/Resources/runtime/node")
-    $InfoEntry = Entry-BySuffix ("/macOS/" + $Profile.DisplayName + ".app/Contents/Info.plist")
-    $ConfigEntry = Entry-BySuffix ("/macOS/" + $Profile.DisplayName + ".app/Contents/Resources/launcher-config.json")
+    $WindowsEntry = Entry-BySuffix ( + $Profile.WindowsName)
+    $LauncherEntry = Entry-BySuffix ("/Mac版/" + $Profile.DisplayName + ".app/Contents/MacOS/AshareReviewLauncher")
+    $NodeEntry = Entry-BySuffix ("/Mac版/" + $Profile.DisplayName + ".app/Contents/Resources/runtime/node")
+    $InfoEntry = Entry-BySuffix ("/Mac版/" + $Profile.DisplayName + ".app/Contents/Info.plist")
+    $ConfigEntry = Entry-BySuffix ("/Mac版/" + $Profile.DisplayName + ".app/Contents/Resources/launcher-config.json")
     $ServiceEntry = Entry-BySuffix "/Contents/Resources/payload/程序/应用/backend/复盘同步服务.js"
     $UpdaterEntry = Entry-BySuffix "/Contents/Resources/payload/程序/应用/backend/自动更新A股田字格.js"
-    $CommandEntry = Entry-BySuffix "/macOS/苹果首次打开.command"
+    $CommandEntry = Entry-BySuffix "/Mac版/苹果首次打开.command"
     $VersionEntry = Entry-BySuffix "/版本信息.json"
 
     foreach ($Required in @($WindowsEntry, $LauncherEntry, $NodeEntry, $InfoEntry, $ConfigEntry, $ServiceEntry, $UpdaterEntry, $CommandEntry, $VersionEntry)) {

@@ -100,8 +100,8 @@ if ($Edition -eq "Custom") {
 
 $BuildRoot = Join-Path $WorkRoot ("AshareCrossPlatform-" + [Guid]::NewGuid().ToString("N"))
 $ReleaseFolder = Join-Path $BuildRoot ($Profile.DisplayName + "_" + $Version)
-$WindowsFolder = Join-Path $ReleaseFolder "Windows"
-$MacFolder = Join-Path $ReleaseFolder "macOS"
+$WindowsFolder = Join-Path $ReleaseFolder "Windows版"
+$MacFolder = Join-Path $ReleaseFolder "Mac版"
 $AppBundle = Join-Path $MacFolder ($Profile.DisplayName + ".app")
 $Contents = Join-Path $AppBundle "Contents"
 $MacOS = Join-Path $Contents "MacOS"
@@ -184,8 +184,8 @@ APP_PATH="`$BASE_DIR/$($Profile.DisplayName).app"
   $Instructions = @"
 $($Profile.DisplayName) $Version
 
-Windows：进入 Windows 文件夹，双击 $($Profile.WindowsName)。
-苹果电脑：进入 macOS 文件夹，双击 $($Profile.DisplayName).app。
+Windows：进入 Windows版 文件夹，双击 $($Profile.WindowsName)。
+苹果电脑：进入 Mac版 文件夹，双击 $($Profile.DisplayName).app。
 如果 macOS 首次提示无法验证开发者，请双击“$MacCommandName”；只需首次执行一次。
 
 macOS 兼容范围：macOS 12 及以上，同时支持 Apple Silicon（M1/M2/M3/M4/M5）和 Intel 芯片。

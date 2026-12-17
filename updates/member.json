@@ -4,11 +4,12 @@
   "edition": "member",
   "version": "2.22.0",
   "publishedAt": "2026-09-29T10:27:32.026Z",
-  "downloadUrl": "https://github.com/zxhy26/free-awesome-a-share-market-ops/releases/download/v2.22.0/ZhiXingFuPan-Member-v2.22.0.exe",
+  "downloadUrl": "https://github.com/zxhy26/free-awesome-a-share-market-ops/releases/download/v2.22.0/ZhiXingFuPan-Member-v2.22.0-Windows.exe",
   "sha256": "1753394DE5E8E0C5304716D3EFDCC3C4CB0216ABE4E1E97E86DEDE03FE3E111D",
   "size": 63397376,
   "releasePage": "https://github.com/zxhy26/free-awesome-a-share-market-ops/releases/tag/v2.22.0",
   "notes": [
+    "按平台分文件：Windows版 ZhiXingFuPan-Member-v<版本>-Windows.exe，Mac版 ZhiXingFuPan-Member-v<版本>-Mac.zip。",
     "更名为知行复盘会员版，界面、启动器与更新包名统一。",
     "新增可记忆的紧凑工作台、实时与回放状态、一键回到最新。",
     "指数分时可放大并查看真实样本，财联社事件保留来源与秒级时间。",
