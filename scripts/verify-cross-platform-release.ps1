@@ -14,7 +14,7 @@ if (-not (Test-Path -LiteralPath $PackagePath -PathType Leaf)) {
 }
 
 $Profiles = @{
-  Member = @{ DisplayName = "大a后勤部"; WindowsName = "大a后勤部.exe"; Quant = $false; Admin = $false; PrivateKey = $false; Shortline = $false }
+  Member = @{ DisplayName = "知行复盘会员版"; WindowsName = "知行复盘会员版.exe"; Quant = $false; Admin = $false; PrivateKey = $false; Shortline = $false }
   Basic = @{ DisplayName = "复盘软件基础版"; WindowsName = "复盘软件基础版.exe"; Quant = $true; Admin = $false; PrivateKey = $false; Shortline = $false }
   Self = @{ DisplayName = "复盘软件自用版"; WindowsName = "复盘软件自用版.exe"; Quant = $true; Admin = $true; PrivateKey = $true; Shortline = $false }
   Custom = @{ DisplayName = "复盘软件定制版-短线模型V1.0"; WindowsName = "复盘软件定制版-短线模型V1.0.exe"; Quant = $true; Admin = $false; PrivateKey = $false; Shortline = $true }

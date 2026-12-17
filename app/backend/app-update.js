@@ -22,8 +22,8 @@ const ALLOWED_DOWNLOAD_HOSTS = new Set([
 ]);
 const RELEASE_PROFILES = Object.freeze({
   member: Object.freeze({
-    canonicalName: "大a后勤部.exe",
-    artifactPrefixes: Object.freeze(["大a后勤部", "Da-A-Hou-Qin-Bu-v"]),
+    canonicalName: "知行复盘会员版.exe",
+    artifactPrefixes: Object.freeze(["知行复盘会员版", "ZhiXingFuPan-Member"]),
     manifestUrl: DEFAULT_MANIFEST_URL,
   }),
   basic: Object.freeze({
@@ -44,7 +44,7 @@ const RELEASE_PROFILES = Object.freeze({
 
 function resolveReleaseEdition(value, launcherPath = "") {
   const filename = path.basename(String(launcherPath || "")).toLowerCase();
-  if (filename.startsWith("大a后勤部") || filename.startsWith("da-a-hou-qin-bu-v")) return "member";
+  if (filename.startsWith("知行复盘会员版") || filename.startsWith("zhixingfupan-member")) return "member";
   if (filename.startsWith("复盘软件自用版")) return "self";
   if (filename.startsWith("复盘软件定制版")) return "custom";
   if (filename.startsWith("复盘软件基础版")) return "basic";
@@ -136,7 +136,7 @@ function requestBuffer(rawUrl, options = {}, redirectCount = 0) {
       headers: {
         Accept: options.accept || "application/json",
         "Cache-Control": "no-cache",
-        "User-Agent": "Da-A-Hou-Qin-Bu-Updater",
+        "User-Agent": "ZhiXingFuPan-Member-Updater",
       },
     }, (response) => {
       if (response.statusCode >= 300 && response.statusCode < 400 && response.headers.location) {
@@ -211,7 +211,7 @@ function validateManifest(payload, expectedEdition = "member") {
     : [];
   return {
     schemaVersion: 1,
-    product: String(payload.product || "大a后勤部"),
+    product: String(payload.product || "知行复盘会员版"),
     edition: manifestEdition,
     version,
     publishedAt: String(payload.publishedAt || ""),
@@ -258,7 +258,7 @@ function downloadFile(rawUrl, targetPath, options = {}, redirectCount = 0) {
       headers: {
         Accept: "application/octet-stream",
         "Cache-Control": "no-cache",
-        "User-Agent": "Da-A-Hou-Qin-Bu-Updater",
+        "User-Agent": "ZhiXingFuPan-Member-Updater",
       },
     }, (response) => {
       if (response.statusCode >= 300 && response.statusCode < 400 && response.headers.location) {

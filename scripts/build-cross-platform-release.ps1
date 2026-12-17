@@ -35,7 +35,7 @@ if (-not $Version) { $Version = [string]$Package.version }
 if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw "版本号格式无效：$Version" }
 
 $Profiles = @{
-  Member = @{ DisplayName = "大a后勤部"; EditionCode = "member"; ReleaseEdition = "member"; BundleId = "com.zxhy26.asharereview.member"; WindowsName = "大a后勤部.exe"; Quant = $false; Admin = $false; PrivateKey = $false; Shortline = $false }
+  Member = @{ DisplayName = "知行复盘会员版"; EditionCode = "member"; ReleaseEdition = "member"; BundleId = "com.zxhy26.asharereview.member"; WindowsName = "知行复盘会员版.exe"; Quant = $false; Admin = $false; PrivateKey = $false; Shortline = $false }
   Basic = @{ DisplayName = "复盘软件基础版"; EditionCode = "basic"; ReleaseEdition = "basic"; BundleId = "com.zxhy26.asharereview.basic"; WindowsName = "复盘软件基础版.exe"; Quant = $true; Admin = $false; PrivateKey = $false; Shortline = $false }
   Self = @{ DisplayName = "复盘软件自用版"; EditionCode = "self"; ReleaseEdition = "self"; BundleId = "com.zxhy26.asharereview.self"; WindowsName = "复盘软件自用版.exe"; Quant = $true; Admin = $true; PrivateKey = $true; Shortline = $false }
   Custom = @{ DisplayName = "复盘软件定制版-短线模型V1.0"; EditionCode = "basic"; ReleaseEdition = "custom"; BundleId = "com.zxhy26.asharereview.custom"; WindowsName = "复盘软件定制版-短线模型V1.0.exe"; Quant = $true; Admin = $false; PrivateKey = $false; Shortline = $true }

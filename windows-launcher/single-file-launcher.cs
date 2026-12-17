@@ -22,7 +22,7 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("A-Share Review")]
 [assembly: AssemblyDescription("Custom A-share market review edition with quantitative and shortline models")]
 #else
-[assembly: AssemblyTitle("Free & Awesome A-Share Market Ops")]
+[assembly: AssemblyTitle("知行复盘会员版")]
 [assembly: AssemblyProduct("Free & Awesome A-Share Market Ops")]
 [assembly: AssemblyDescription("Open-source desktop application for A-share market monitoring and review")]
 #endif
@@ -58,7 +58,7 @@ internal static class Program
     private const string EditionName = "会员版";
     private const string EditionCode = "member";
     private const string ReleaseEditionCode = "member";
-    private const string CanonicalLauncherName = "大a后勤部.exe";
+    private const string CanonicalLauncherName = "知行复盘会员版.exe";
     private const string RuntimeTag = "版本_自动更新-会员版";
     private const string MutexName = "Local\\AshareReviewLauncher_Member_221110";
 #endif
@@ -243,7 +243,7 @@ internal static class Program
         string temporaryPath = metadataPath + "." + Process.GetCurrentProcess().Id.ToString() + ".tmp";
         string json = "{"
             + "\"schemaVersion\":1,"
-            + "\"product\":\"大a后勤部\","
+            + "\"product\":\"知行复盘会员版\","
             + "\"edition\":\"" + JsonEscape(EditionCode) + "\","
             + "\"releaseEdition\":\"" + JsonEscape(ReleaseEditionCode) + "\","
             + "\"version\":\"" + JsonEscape(LauncherVersion) + "\","

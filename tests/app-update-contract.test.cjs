@@ -45,7 +45,7 @@ test("desktop launcher metadata carries canonical edition cleanup identity", () 
   const launcher = read("windows-launcher/single-file-launcher.cs");
   assert.match(launcher, /A_SHARE_REVIEW_RELEASE_EDITION/);
   assert.match(launcher, /canonicalLauncherName/);
-  assert.match(launcher, /CanonicalLauncherName = "大a后勤部\.exe"/);
+  assert.match(launcher, /CanonicalLauncherName = "知行复盘会员版\.exe"/);
   assert.match(launcher, /CanonicalLauncherName = "复盘软件基础版\.exe"/);
   assert.match(launcher, /CanonicalLauncherName = "复盘软件自用版\.exe"/);
   assert.match(launcher, /CanonicalLauncherName = "复盘软件定制版-短线模型V1\.0\.exe"/);

@@ -19,11 +19,11 @@ const {
 function validManifest(overrides = {}, expectedEdition = "member") {
   return validateManifest({
     schemaVersion: 1,
-    product: "大a后勤部",
+    product: "知行复盘会员版",
     edition: "member",
     version: "2.18.1",
     publishedAt: "2026-07-30T03:00:00.000Z",
-    downloadUrl: "https://github.com/zxhy26/free-awesome-a-share-market-ops/releases/download/v2.18.1/Da-A-Hou-Qin-Bu-v2.18.1.exe",
+    downloadUrl: "https://github.com/zxhy26/free-awesome-a-share-market-ops/releases/download/v2.18.1/ZhiXingFuPan-Member2.18.1.exe",
     sha256: "A".repeat(64),
     size: 2 * 1024 * 1024,
     notes: ["测试更新"],
@@ -128,7 +128,7 @@ test("member updater reports an available GitHub version from launcher metadata"
   try {
     const appDir = path.join(root, "程序", "应用");
     fs.mkdirSync(appDir, {recursive: true});
-    const launcherPath = path.join(root, "大a后勤部.exe");
+    const launcherPath = path.join(root, "知行复盘会员版.exe");
     fs.writeFileSync(launcherPath, "old");
     fs.writeFileSync(path.join(root, ".launcher.json"), JSON.stringify({
       version: "2.18.0",
@@ -236,7 +236,7 @@ test("downloaded executable is size and hash checked before the hidden installer
     const workDir = path.join(appDir, "backend");
     fs.mkdirSync(workDir, {recursive: true});
     fs.writeFileSync(path.join(workDir, "静默运行PowerShell.vbs"), "WScript.Quit 0");
-    const launcherPath = path.join(root, "大a后勤部.exe");
+    const launcherPath = path.join(root, "知行复盘会员版.exe");
     fs.writeFileSync(launcherPath, "old");
     fs.writeFileSync(path.join(root, ".launcher.json"), JSON.stringify({
       version: "2.18.0",
@@ -293,10 +293,10 @@ test("downloaded executable is size and hash checked before the hidden installer
 test("launcher cleanup migrates a legacy alias and removes only same-edition artifacts", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "a-share-update-cleanup-"));
   try {
-    const legacyPath = path.join(root, "大a后勤部-暗盘资金版.exe");
+    const legacyPath = path.join(root, "知行复盘会员版-暗盘资金版.exe");
     const legacyBackup = `${legacyPath}.previous.exe`;
-    const releaseDownload = path.join(root, "Da-A-Hou-Qin-Bu-v2.20.0.exe");
-    const canonicalPath = path.join(root, "大a后勤部.exe");
+    const releaseDownload = path.join(root, "ZhiXingFuPan-Member2.20.0.exe");
+    const canonicalPath = path.join(root, "知行复盘会员版.exe");
     const unrelatedPath = path.join(root, "复盘软件基础版.exe");
     const metadataPath = path.join(root, ".launcher.json");
     fs.writeFileSync(legacyPath, "latest-member-launcher");
@@ -321,7 +321,7 @@ test("launcher cleanup migrates a legacy alias and removes only same-edition art
     assert.equal(fs.readFileSync(unrelatedPath, "utf8"), "basic-launcher");
     assert.equal(metadata.launcherPath, canonicalPath);
     assert.equal(metadata.releaseEdition, "member");
-    assert.equal(metadata.canonicalLauncherName, "大a后勤部.exe");
+    assert.equal(metadata.canonicalLauncherName, "知行复盘会员版.exe");
   } finally {
     fs.rmSync(root, {recursive: true, force: true});
   }
@@ -333,7 +333,7 @@ test("custom cleanup removes only custom launchers and preserves the other three
     const customAlias = path.join(root, "复盘软件定制版-短线模型V1.0-v2.21.2.exe");
     const customCanonical = path.join(root, "复盘软件定制版-短线模型V1.0.exe");
     const otherLaunchers = [
-      path.join(root, "大a后勤部.exe"),
+      path.join(root, "知行复盘会员版.exe"),
       path.join(root, "复盘软件基础版.exe"),
       path.join(root, "复盘软件自用版.exe"),
     ];
@@ -363,7 +363,7 @@ test("basic cleanup removes only basic launchers and preserves the other three e
     const basicAlias = path.join(root, "A-Share-Review-Basic-v2.21.10.exe");
     const basicCanonical = path.join(root, "复盘软件基础版.exe");
     const otherLaunchers = [
-      path.join(root, "大a后勤部.exe"),
+      path.join(root, "知行复盘会员版.exe"),
       path.join(root, "复盘软件自用版.exe"),
       path.join(root, "复盘软件定制版-短线模型V1.0.exe"),
     ];
@@ -390,8 +390,8 @@ test("basic cleanup removes only basic launchers and preserves the other three e
 test("launcher cleanup never replaces a newer canonical executable with an older alias", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "a-share-update-no-downgrade-"));
   try {
-    const legacyPath = path.join(root, "大a后勤部-旧版.exe");
-    const canonicalPath = path.join(root, "大a后勤部.exe");
+    const legacyPath = path.join(root, "知行复盘会员版-旧版.exe");
+    const canonicalPath = path.join(root, "知行复盘会员版.exe");
     const metadataPath = path.join(root, ".launcher.json");
     fs.writeFileSync(legacyPath, "older-alias");
     fs.writeFileSync(canonicalPath, "newer-canonical");
@@ -420,7 +420,7 @@ test("launcher cleanup never replaces a newer canonical executable with an older
 });
 
 test("all desktop editions have a fixed canonical launcher name", () => {
-  assert.equal(releaseProfile("member").canonicalName, "大a后勤部.exe");
+  assert.equal(releaseProfile("member").canonicalName, "知行复盘会员版.exe");
   assert.equal(releaseProfile("basic").canonicalName, "复盘软件基础版.exe");
   assert.equal(releaseProfile("self").canonicalName, "复盘软件自用版.exe");
   assert.equal(releaseProfile("custom").canonicalName, "复盘软件定制版-短线模型V1.0.exe");
@@ -428,7 +428,7 @@ test("all desktop editions have a fixed canonical launcher name", () => {
 
 test("installer script encodes paths instead of interpolating executable input", () => {
   const script = createInstallerScript({
-    launcherPath: "D:\\发送目录\\大a后勤部.exe",
+    launcherPath: "D:\\发送目录\\知行复盘会员版.exe",
     stagedPath: "C:\\缓存\\新版.exe",
     runtimeRoot: "C:\\运行目录",
     logPath: "C:\\日志\\更新.txt",
@@ -437,7 +437,7 @@ test("installer script encodes paths instead of interpolating executable input",
     servicePid: 123,
     appPid: 456,
   });
-  assert.doesNotMatch(script, /发送目录|大a后勤部/);
+  assert.doesNotMatch(script, /发送目录|知行复盘会员版/);
   assert.match(script, /FromBase64String/);
   assert.match(script, /\$servicePid = 123/);
   assert.match(script, /Remove-OldLauncherArtifacts/);
