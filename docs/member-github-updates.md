@@ -19,9 +19,9 @@ The stable manifests and release asset names are:
 
 | Edition | Manifest | Release asset |
 | --- | --- | --- |
-| Member | `updates/member.json` | `Da-A-Hou-Qin-Bu-v<version>.exe` |
-| Basic | `updates/basic.json` | `A-Share-Review-Basic-v<version>.exe` |
-| Custom | `updates/custom.json` | `A-Share-Review-Custom-Shortline-v<version>.exe` |
+| Member | `updates/member.json` | `ZhiXingFuPan-Member-v<version>.exe` |
+
+> Basic and Custom manifests were removed after those editions were discontinued; only the Member manifest is published now.
 
 For each release:
 
